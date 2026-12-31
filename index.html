@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile Product Page Redesign: şimdiki ve öneri</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--k:#01344a;--m:#025473;--r:#b61e1e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#dfe8ec;color:var(--k);font:16px/1.4 Outfit,Arial,sans-serif;overflow-x:clip}
+.wrap{display:flex;justify-content:center;gap:56px;padding:20px 16px 32px}
+.kol{width:390px;flex:none}
+h2{margin:0 0 12px;font-size:24px;line-height:1.1;text-align:center}
+.yeni h2{color:var(--r)}
+.sec{display:none}
+.tel{position:relative;height:760px;background:#fff;overflow:hidden;border-radius:22px;box-shadow:0 12px 40px #01344a33}
+.ek{height:100%;overflow-y:auto;scrollbar-width:none}.ek::-webkit-scrollbar{display:none}
+.bar{background:#b0151c;color:#fff;font-size:12px;text-align:center;height:25px;line-height:25px}
+.kay{background:#000;color:#fff;height:50px;line-height:50px;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:600}
+.kay span{display:inline-block;animation:k 16s linear infinite}@keyframes k{to{transform:translateX(-50%)}}
+.ust{position:sticky;top:0;z-index:4;background:#fff;height:70px;display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid #e8edef}
+.ust svg{width:23px;height:23px;fill:none;stroke:var(--k);stroke-width:2;flex:none}.ust .l{height:48px;margin:0 auto}.ust .s{height:32px}
+.yol{font-size:12px;padding:11px 12px;height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foto{position:relative;margin:0 10px}.foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.et{position:absolute;left:5px;top:5px;background:var(--r);color:#fff;font-weight:700;font-size:14px;padding:5px 16px;border-radius:8px}
+.ic{padding:10px 10px 90px}
+.yil{color:#f08a24;font-size:15px;letter-spacing:2px}.yil b{color:var(--m);font-weight:400;font-size:12px;letter-spacing:0;margin-left:8px}
+.kod{font-size:12px;color:var(--m);margin:4px 0 8px}
+h1{font-weight:400;font-size:21px;line-height:26px;margin:0 0 16px;padding-right:20px}
+.fy{display:flex;align-items:center;justify-content:space-between;border-block:1px solid #e8edef;padding:12px 0;font-size:20px;font-weight:700;color:var(--m)}
+.fy small{font-size:13px;font-weight:600;color:#1c6b3a}
+h3{font-size:17px;margin:16px 0 10px}
+.rk{display:flex;gap:8px}.rk img{width:64px;display:block}
+.bd{display:flex;flex-wrap:wrap;gap:6px}.bd button{font:500 14px Outfit,Arial;width:72px;height:40px;border-radius:20px;border:1px solid var(--k);background:#fff;color:var(--k);cursor:pointer}
+.bd button[aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
+.kmp{border:1px solid var(--r);background:#fdf1f1;color:var(--r);font-weight:700;font-size:14px;text-align:center;padding:10px;border-radius:6px;margin:14px 0}
+.sp{display:flex;gap:10px}.sp span,.sp b{height:42px;line-height:42px;text-align:center;border-radius:5px}.sp span{width:100px;background:#e2eaf0;word-spacing:16px}.sp b{flex:1;background:var(--m);color:#fff}
+.alt{position:absolute;inset:auto 0 0;z-index:6;background:#fff;height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-top:1px solid #e8edef;font-size:21px;font-weight:700;color:var(--m)}.alt b{background:var(--m);color:#fff;font-size:16px;font-weight:500;padding:11px 32px;border-radius:9px}
+.ka{position:absolute;z-index:5;left:20px;bottom:80px;font-size:13px}.ka i{display:block;font-style:normal;font-weight:600;background:#10272f;color:#fff;padding:9px 15px;border-radius:12px;margin-bottom:14px}
+.ka u{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0005}.ka svg{width:62%;fill:var(--k)}
+.kutu{position:absolute;z-index:5;left:10px;right:10px;background:#fff;border-radius:14px;box-shadow:0 8px 28px #0003;color:#111;padding:12px 14px 14px;font-size:14px;top:153px}
+.kutu strong{display:block;font-size:13px;margin-bottom:12px}.kutu .r{display:flex;gap:12px;align-items:center}.kutu img{width:68px;height:84px;object-fit:cover;border-radius:8px}.kutu em{font-style:normal;display:block;margin-top:6px}
+.kutu .g{background:#111;color:#fff;text-align:center;border-radius:30px;font-weight:700;padding:11px;margin-top:12px}
+.kutu button{position:absolute;right:4px;top:0;width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer}
+/* öneri */
+.yeni .foto{margin:0}.yeni h1{font-size:15px;line-height:20px;white-space:nowrap;margin-bottom:10px;padding:0}
+.yeni .bd button{width:58px;height:36px;font-size:13px}.yeni h3{font-size:15px;margin:12px 0 8px}
+.yeni .ka{left:auto;right:6px;bottom:205px}.yeni .ka u{width:32px;height:32px}
+.yeni .kutu{top:103px;display:flex;align-items:center;padding:8px 40px 8px 8px;font-size:12px}.yeni .kutu strong{font-size:11px;margin:0 0 2px}.yeni .kutu .r{flex:1;gap:10px}.yeni .kutu img{width:40px;height:48px}.yeni .kutu p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.yeni .kutu .g{margin:0 0 0 8px;padding:9px 13px;white-space:nowrap}.yeni .kutu button{top:10px;right:0}
+.kutu p{margin:0}
+@media(max-width:860px){.wrap{display:block;padding:0}.kol{width:100%;max-width:440px;margin:auto}.kol h2{display:none}.tel{height:calc(100dvh - 60px);border-radius:0;box-shadow:none}
+.sec{display:flex;height:60px;align-items:center;justify-content:center;gap:8px}.sec button{font:700 16px Outfit,Arial;height:44px;width:130px;border-radius:30px;border:1px solid var(--k);background:#fff;color:var(--k)}.sec button[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
+body[data-g=eski] .yeni,body[data-g=yeni] .eski{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body data-g="yeni">
+<div class="sec"><button data-v="eski" aria-pressed="false">Şimdiki</button><button data-v="yeni" aria-pressed="true">Öneri</button></div>
+<main class="wrap"><section class="kol eski"><h2>Şimdiki</h2><div class="tel"></div></section><section class="kol yeni"><h2>Öneri</h2><div class="tel"></div></section></main>
+<script>{
+const R=["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20500%22%3E%3Crect%20width%3D%22400%22%20height%3D%22500%22%20fill%3D%22%23e6ece6%22/%3E%3Cpath%20d%3D%22M140%2090l-62%2040%2026%2086%2026-10v84h140v-84l26%2010%2026-86-62-40-30%2014h-60z%22%20fill%3D%22%233f7a63%22/%3E%3Cpath%20d%3D%22M170%20104l30%2050%2030-50M200%20154v136%22%20fill%3D%22none%22%20stroke%3D%22%23f3dfe0%22%20stroke-width%3D%226%22/%3E%3Cpath%20d%3D%22M134%20306h132l10%20144h-58l-18-96-18%2096h-58z%22%20fill%3D%22%233f7a63%22/%3E%3Cpath%20d%3D%22M134%20306h132v14H134z%22%20fill%3D%22%23f3dfe0%22/%3E%3Cg%20fill%3D%22%23f3dfe0%22%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22210%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22236%22%20cy%3D%22190%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22244%22%20cy%3D%22256%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22158%22%20cy%3D%22262%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22164%22%20cy%3D%22380%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22242%22%20cy%3D%22370%22%20r%3D%225%22/%3E%3C/g%3E%3C/svg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20500%22%3E%3Crect%20width%3D%22400%22%20height%3D%22500%22%20fill%3D%22%23e4e9ef%22/%3E%3Cpath%20d%3D%22M140%2090l-62%2040%2026%2086%2026-10v84h140v-84l26%2010%2026-86-62-40-30%2014h-60z%22%20fill%3D%22%2335506f%22/%3E%3Cpath%20d%3D%22M170%20104l30%2050%2030-50M200%20154v136%22%20fill%3D%22none%22%20stroke%3D%22%23f2e6cf%22%20stroke-width%3D%226%22/%3E%3Cpath%20d%3D%22M134%20306h132l10%20144h-58l-18-96-18%2096h-58z%22%20fill%3D%22%2335506f%22/%3E%3Cpath%20d%3D%22M134%20306h132v14H134z%22%20fill%3D%22%23f2e6cf%22/%3E%3Cg%20fill%3D%22%23f2e6cf%22%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22210%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22236%22%20cy%3D%22190%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22244%22%20cy%3D%22256%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22158%22%20cy%3D%22262%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22164%22%20cy%3D%22380%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22242%22%20cy%3D%22370%22%20r%3D%225%22/%3E%3C/g%3E%3C/svg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20500%22%3E%3Crect%20width%3D%22400%22%20height%3D%22500%22%20fill%3D%22%23f1e4e3%22/%3E%3Cpath%20d%3D%22M140%2090l-62%2040%2026%2086%2026-10v84h140v-84l26%2010%2026-86-62-40-30%2014h-60z%22%20fill%3D%22%23a14a55%22/%3E%3Cpath%20d%3D%22M170%20104l30%2050%2030-50M200%20154v136%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22/%3E%3Cpath%20d%3D%22M134%20306h132l10%20144h-58l-18-96-18%2096h-58z%22%20fill%3D%22%23a14a55%22/%3E%3Cpath%20d%3D%22M134%20306h132v14H134z%22%20fill%3D%22%23fff%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22210%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22236%22%20cy%3D%22190%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22244%22%20cy%3D%22256%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22158%22%20cy%3D%22262%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22164%22%20cy%3D%22380%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%22242%22%20cy%3D%22370%22%20r%3D%225%22/%3E%3C/g%3E%3C/svg%3E"];
+const kalp='<svg viewBox="0 0 24 22"><path d="M12 21C5 15 1 11 1 6.500A5.500 5.500 0 0 1 12 5a5.500 5.500 0 0 1 11 1.500C23 11 19 15 12 21z"/></svg>';
+const ciz=y=>{
+const renk='<h3>Renkler</h3><div class="rk">'+[0,1,2].map(i=>`<img src="${R[i]}" alt="Renk seçeneği">`).join('')+'</div>';
+const beden='<h3>Beden</h3><div class="bd">'+['S','M','L','XL','XXL'].map((b,i)=>`<button aria-pressed="${!i}">${b}</button>`).join('')+'</div>';
+const yazi='1000₺ Üzeri Ücretsiz Kargo &nbsp; • &nbsp; Kulüp üyelerine özel: İlk alışverişinde %10 indirim ve %10 puan. &nbsp; • &nbsp; ';
+return `<div class="ek"><div class="bar">Pijama ve Joggerlarda <b>2 AL 1 ÖDE</b></div>${y?'':`<div class="kay"><span>${yazi+yazi}</span></div>`}
+<div class="ust"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><b style="margin:0 auto;letter-spacing:.08em;font-size:15px">ÖRNEK MAĞAZA</b><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg><svg viewBox="0 0 24 24"><path d="M5 8h14v13H5zM8 8c0-6 8-6 8 0"/></svg></div>
+<div class="yol">Anasayfa &gt; KADIN &gt; Kadın Pijama Takımı</div>
+<div class="foto"><img src="${R[0]}" alt="Kiraz Çiçeği Desenli Kadın Pijama Takımı Yeşil"><span class="et">2 AL 1 ÖDE</span></div>
+<div class="ic">${y?'':'<div class="yil">☆☆☆☆☆<b>0.0</b></div>'}<div class="kod">Stok Kodu : (DMO-201)</div><h1>Kiraz Çiçeği Desenli Kadın Pijama Takımı Yeşil</h1>
+<div class="fy">2.200,00 TL${y?'<small>1000₺ üzeri ücretsiz kargo</small>':''}</div>${y?beden+renk:renk+beden}
+<div class="kmp">PİJAMA VE JOGGERDA 2 AL 1 ÖDE</div><div class="sp"><span>− 1 +</span><b>Sepete Ekle</b></div></div></div>
+<div class="kutu"><button aria-label="Kapat">×</button><div class="r"><img src="${R[1]}" alt=""><div><strong>SEPETİN SENİ BEKLİYOR</strong><p>Erkek Uzun Kol Düğmeli Pijama Takımı Koyu Yeşil</p>${y?'':'<em>2.100,00 TL</em>'}</div></div><div class="g">${y?'Sepete git':'Alışverişini Tamamla ›'}</div></div>
+<div class="ka">${y?'':'<i>Konfor Asistanı</i>'}<u>${kalp}</u></div><div class="alt">2.200,00 TL<b>Sepete Ekle</b></div>`};
+document.querySelector('.eski .tel').innerHTML=ciz(false);document.querySelector('.yeni .tel').innerHTML=ciz(true);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.v){document.body.dataset.g=b.dataset.v;document.querySelectorAll('.sec button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+else if(b.closest('.kutu'))b.closest('.kutu').remove();
+else b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+}</script></body></html>
